@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using System.Text;
 
 namespace DDDAplication.API.Extensions
@@ -20,20 +20,10 @@ namespace DDDAplication.API.Extensions
                     Scheme = "Bearer"
                 });
 
-                s.AddSecurityRequirement(new OpenApiSecurityRequirement
-             {
+                s.AddSecurityRequirement(document => new OpenApiSecurityRequirement
                 {
-                    new OpenApiSecurityScheme
-                    {
-                        Reference = new OpenApiReference
-                        {
-                            Type = ReferenceType.SecurityScheme,
-                            Id = "Bearer"
-                        }
-                    },
-                    Array.Empty<string>()
-                }
-        });
+                    [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+                });
             });
 
             return services;
